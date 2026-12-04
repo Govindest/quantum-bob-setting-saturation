@@ -1,0 +1,223 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Quantum behaviors that need the full sharp number of Bob settings}
+\author{MathLab working manuscript}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite bipartite Bell scenario with $X\ge2$ Alice settings, $A\ge2$
+Alice outcomes, and $B\ge2$ Bob outcomes, we construct a quantum behavior
+on $K=A^X-X(A-1)$ Bob settings that is nonlocal, with local restrictions
+after every single Bob-setting deletion. This answers a question of
+Zambrini Cruzeiro and Gisin. Their setting-saturating facets have a
+uniform two-qubit violation obtained by restriction to CHSH. Mixing it
+with a local facet barycenter gives explicit rational hidden-variable
+models for every deletion, a finite local-dimension bound, and positive
+certified noise margins.
+\end{abstract}
+
+\section{Statement and context}
+Write $\mathcal L$ for the convex hull of deterministic local behaviors and
+use ordinary finite-dimensional tensor-product quantum behaviors. In
+particular POVMs may have zero effects. Zambrini Cruzeiro and Gisin
+prove that $K=A^X-X(A-1)$ is the sharp setting cutoff for
+nonsignalling behaviors. They construct facets needing all $K$ settings
+and ask in the final paragraph of their Section~11 whether the cutoff
+can be attained by quantum behaviors \cite{zg}.
+
+\begin{theorem}
+For every finite $X,A,B\ge2$ and $K=A^X-X(A-1)$, there is a
+quantum behavior in the $(X,K,A,B)$ scenario outside $\mathcal L$ whose
+restriction after any one Bob setting is removed is local. Let
+$D=X(A-1)+K+X(A-1)K$. It can be realized on each side in dimension at most
+$D+2$, or using two qubits and shared classical randomness.
+The deletion-local decompositions can all be computed over $\mathbb Q$.
+\end{theorem}
+
+The local dimension bound refers to an explicit construction and does
+not address the minimum possible dimension. The CHSH ingredient shows
+violation for the specific facets constructed in \cite[Sections~7--9]{zg}.
+It does not establish that every nontrivial Bell facet has a quantum
+violation, as asked in the broader Bell-facet problem.
+
+\section{Violation of the indispensable facets}
+We first use binary Bob outcomes and write $b_j$ for Bob's outcome-$1$
+indicator. Products with Alice's indicators denote joint probabilities,
+with linear extension from deterministic behaviors. Put
+$\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. The active Alice observables
+are the real Pauli matrices $\sigma_x,\sigma_z$ in this order; the active
+Bob observables are $(3\sigma_x-4\sigma_z)/5$ and
+$(3\sigma_x+4\sigma_z)/5$. Set outcome $1$ to the positive eigenspace.
+For each observable $M$, the effects are $(I\pm M)/2$. The correlation
+table is
+\[
+ \begin{pmatrix}3/5&3/5\\-4/5&4/5\end{pmatrix}
+\]
+with unbiased marginals. All fixed outcomes below have effect $I$ and
+every unused outcome has effect $0$.
+
+\paragraph{At least three Alice settings.}
+In Eq.~(69) of \cite{zg}, Bob's settings are cells of a partition of
+Alice strings: one full line per coordinate direction, pairwise
+disjoint, plus singletons. In the orientation $F\ge0$, a cell contributes
+$b_C(m_C-1)$ to $F=1+\sum_C b_C(m_C-1)$, where $m_C$ counts
+mismatches in the coordinates fixed by the cell. Choose one line and
+vary its free coordinate and one fixed coordinate over two labels
+each. Freeze other coordinates on that line. Label the allowed square
+by bits $(x,y)$ so that the chosen edge is $x=0$. Another parallel edge
+would require a second line of the same direction, and a perpendicular
+edge would intersect the chosen line. The remaining two square points
+lie in distinct cells with singleton traces. A line through such a
+point in a frozen direction imposes exactly the same mismatch
+function on the active coordinates as the singleton trace. Bob
+outputs $1$ for the edge cell and $0$ for cells missing the square.
+The other two settings use the active observables above. Hence
+\[
+ F=x+b_{10}(-x+y)+b_{11}(1-x-y)
+   =\tfrac12+(-E_{11}+E_{21}-E_{12}-E_{22})/4
+\]
+on the stated unbiased strategy. This gives $F=-1/5$.
+
+\paragraph{Two Alice settings.}
+Use Eq.~(89) of \cite{zg}, with pair settings $(i,j)$ for
+$1\le i,j<A$ and a star setting. Alice uses only outputs $0,1$,
+denoted by $r,c$. At each $(1,j)$ with $j>1$, Bob outputs $1$;
+at every other pair except $(1,1)$ Bob outputs $0$. This cancels
+the $(A-2)r$ term and yields
+\[
+ F=1-c+b_{11}(-r+c)+b_*(r+c-1).
+\]
+Use the same active observables with Bob's second observable negated.
+The signs of the last two correlations are reversed, again giving $-1/5$.
+At $A=2$ the cancellation sum is empty, and these are simply the two
+active Bob settings. Thus this argument includes the CHSH endpoint.
+The $X\ge3$ construction uses just two distinct Alice labels and
+works also at $X=3,A=2$.
+
+\section{Explicit local models after deletion}
+Use normalized nonsignalling coordinates consisting of Alice
+marginals for the nonzero outcomes, Bob marginals for output $1$, and
+their joint probabilities. These $D$ coordinates describe the whole
+affine space: the zero vertex and single-party deterministic vertices
+give the marginal directions; subtracting these from deterministic
+two-party vertices isolates each joint direction. For $B=2$, let
+$v_1,\ldots,v_D$ be any affinely independent deterministic vertices
+saturating the indispensable facet $F$. They span its affine
+hyperplane $H$. These vertices can be computed by rational elimination
+on deterministic strategies, or by taking each Alice string with its
+minimizing Bob response and the single flips of its tied responses.
+Because the coordinates are affine in Bob's deterministic response for
+each fixed Alice string, the single flips span all its tie combinations.
+
+For deletion $j$, write $P_j$ for coordinate projection and
+$d=D-X(A-1)-1$ for its target dimension. Then $P_jH$ spans the
+whole deletion affine space. Indeed, if the projection were deficient,
+$H$ would contain the kernel directions of $P_j$: for a hyperplane
+this is the only way the projected dimension can drop. Its defining
+functional would then factor through $P_j$, contrary to the
+indispensability of setting $j$. This uses the original facet
+and indispensability theorems, not any conjecture about quantum violation.
+
+Set $p_0=D^{-1}\sum_i v_i$ and let $q$ be the two-qubit behavior above.
+For each $j$ choose $d+1$ projected vertices with linearly independent
+augmented columns $(1,P_jv_i)$. Solve the square rational system
+\[
+ \sum_i u_{ji}(1,P_jv_i)=(0,P_j(q-p_0)),
+\]
+setting $u_{ji}=0$ outside the selected columns. For
+$C=\max_{j,i}|u_{ji}|$ and $\varepsilon=1/(2D(1+C))$, define
+$p=(1-\varepsilon)p_0+\varepsilon q$. After deletion $j$, use the
+deterministic strategies $v_i$ restricted to the surviving settings,
+with probabilities
+\[
+ w_{ji}=D^{-1}+\varepsilon u_{ji}.
+\]
+They sum to one and are at least $1/(2D)$. The system gives
+$\sum_i w_{ji}P_jv_i=P_jp$ coordinatewise. All probabilities,
+including the omitted zero-outcome coordinates, therefore agree.
+Every further restriction is local by restricting one of these models.
+The full behavior has $F(p)=-\varepsilon/5<0$.
+
+For $B>2$, append zero effects to the binary realization. The hidden
+variable models append unused response labels in the same way.
+Any local model for the full lifted behavior would collapse to a local
+model for the binary original by merging all additional labels into
+one of Bob's first two labels.
+This proves the theorem for all stated outcome counts.
+
+\section{Realization and robustness}
+In dimension $D+2$ on each side, use $D$ classical basis states $\ket{i}$
+and a disjoint two-dimensional block for the entangled branch. Take
+\[
+ \rho=\frac{1-\varepsilon}{D}\sum_{i=1}^{D}
+ \ket{i,i}\!\bra{i,i}+\varepsilon\ket{\Phi^+}\!\bra{\Phi^+}.
+\]
+The effects on the classical blocks implement the deterministic
+responses $v_i$. On the quantum block use the projectors and fixed
+outcomes above. They are positive and sum to the identity in each
+block. This also describes a two-qubit implementation if shared
+classical randomness is counted separately. The explicit margin is
+$\varepsilon/5$. Each selected matrix has integer entries $0$ or $1$
+and a nonzero determinant of absolute value at least one. Replacing
+one column by a vector of sup norm at most one has determinant
+at most $(d+1)!$ in absolute value by the permutation expansion.
+Thus $C\le(d+1)!$, yielding a uniform explicit positive bound.
+
+Within the normalized binary nonsignalling coordinates, a perturbation
+of sup norm at most $1/(4D(d+1)!)$ changes the projected coefficients
+by at most $1/(4D)$ using the same systems. All restrictions remain local.
+If the perturbation also has sup norm at most
+$\varepsilon/(10\|F_{\rm lin}\|_1)$, where $F_{\rm lin}$ is the
+linear coefficient vector, the full margin remains at least
+$\varepsilon/10$. This certifies small quantum noise mixtures in the
+binary scenario, and disturbances confined to the same embedded
+outcome support for the larger-output realization.
+
+
+\paragraph{Compression and full-support noise.}
+For the classical block, group the selected deterministic vertices by
+Alice's response string. Use one shared flag for each nonempty group.
+Alice's responses are constant across the group. Bob's diagonal effects
+on the flag use the weighted conditional average of the original
+deterministic responses. This realizes the same classical barycenter
+with at most $\min(D,A^X)$ flags, so each local dimension can be reduced
+to $\min(D,A^X)+2$.
+
+In the arbitrary-output scenario, let $F^\star$ apply the binary
+functional after the Bob-label coarse graining above. For any local
+noise behavior $r$, let $W$ be the maximum of $F^\star$ over the local
+vertices. The mixture $(1-t)p+t r$ has all single deletions local, and
+still violates $F^\star\ge0$ whenever
+$t<(\varepsilon/5)/(W+\varepsilon/5)$.
+In particular the uniform product noise makes every outcome pair
+positive for each input pair at sufficiently small positive $t$.
+This extension uses original dimensions at zero noise; a single
+additional classical flag implements the uniform product branch.
+
+\section{Reproducibility and status}
+The companion Python program verifies explicit rational mixtures and
+all deletion decompositions for four representative parameter pairs.
+These checks exercise the construction and do not replace the
+finite-parameter proof. The Lean companion checks finite probability
+weights, coordinate updates and lifts to facet hyperplanes. A full
+formalization still requires the setting-saturation facets and the
+finite-dimensional quantum realization. Priority is provisional.
+This working manuscript and software were developed with substantive
+AI assistance. Human scholarly endorsement, byline, and licensing
+are subject to approval.
+
+\begin{thebibliography}{9}
+\bibitem{zg}
+E. Zambrini Cruzeiro and N. Gisin,
+\emph{How many settings can a tight Bell inequality require?},
+arXiv:2611.37893v1, 2026.
+\url{https://arxiv.org/abs/2611.37893}.
+\end{thebibliography}
+\end{document}

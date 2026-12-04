@@ -1,0 +1,3 @@
+'BellSettings.probability_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellSettings.coordinate_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BellSettings.lift_to_hyperplane' depends on axioms: [propext, Classical.choice, Quot.sound]

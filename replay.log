@@ -1,0 +1,4 @@
+X=2 A=2 K=2 D=8 epsilon=5/88; all 2 deletions exact; F=-1/88
+X=2 A=3 K=5 D=29 epsilon=10/763; all 5 deletions exact; F=-2/763
+X=3 A=2 K=5 D=23 epsilon=5/358; all 5 deletions exact; F=-1/358
+X=4 A=2 K=12 D=64 epsilon=5/982; all 12 deletions exact; F=-1/982
